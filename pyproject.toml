@@ -1,0 +1,94 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oci-admin-skill"
+version = "0.1.0.dev1"  # AC-3: PEP 440 compliant sprint-1 version
+description = "OCI Administrative SKILL for Agent Zero — natural language infrastructure operations"
+readme = "README.md"
+requires-python = ">=3.11"  # ADR-008: Python 3.11+ minimum
+license = {text = "MIT"}
+authors = [
+    {name = "OCI Admin Team", email = "oci-admin@example.com"}
+]
+keywords = [
+    "oci",
+    "oracle-cloud",
+    "agent-zero",
+    "skill",
+    "mcp",
+    "devops",
+    "infrastructure",
+    "compliance",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "pydantic-settings>=2.0.0",
+    "pydantic>=2.0.0",
+    "mcp>=1.20.0",
+    "httpx>=0.27.0",
+    "rich>=13.0.0",
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/oracle/oci-admin-skill"
+Documentation = "https://github.com/oracle/oci-admin-skill#readme"
+Repository = "https://github.com/oracle/oci-admin-skill.git"
+Issues = "https://github.com/oracle/oci-admin-skill/issues"
+
+[project.scripts]
+oci-skill = "oci_skill.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["oci_skill*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --cov=oci_skill --cov-report=term-missing --cov-fail-under=80"
+
+[tool.ruff]
+target-version = "py311"  # ADR-008
+line-length = 100
+select = ["E", "F", "W", "I", "N", "D", "UP", "B", "C4"]
+ignore = ["D100", "D104"]  # Allow missing docstrings on __init__.py modules
+
+[tool.ruff.pydocstyle]
+convention = "google"
+
+[tool.coverage.run]
+branch = true
+source = ["oci_skill"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
