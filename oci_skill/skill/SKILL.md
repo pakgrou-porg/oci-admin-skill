@@ -19,12 +19,13 @@ max_agent_zero_version: 1.x
 
 # OCI Administrative SKILL
 
-**Version:** 0.5.0 (Sprint 5 Complete — Multi-Region Support)  
+**Version:** 0.6.0 (Sprint 6 Complete — Identity Domains & Enhanced IAM)  
 **MCP Endpoint:** `http://localhost:8080`  
 **Transport:** HTTP+SSE with mTLS (dev: optional, prod: required)  
-**Tests:** 408 passing @ 81.5% coverage  
-**MCP Tools:** 77 operational tools  
-**Regions:** Multi-region support (all subscribed regions)
+**Tests:** 549 passing @ 82% coverage  
+**MCP Tools:** 105 operational tools  
+**Regions:** Multi-region support (all subscribed regions)  
+**Identity Domains:** Primary and Secondary domain support
 
 ## Overview
 
@@ -134,7 +135,23 @@ oci skill iam group users list --group-name "Admins"
 | `json` | Structured JSON output | CI/CD pipelines |
 | `compact` | Minimal single-line format | Logging/monitoring |
 
-## MCP Tools Catalog (77 Tools — Sprint 5 Complete)
+## MCP Tools Catalog (105 Tools — Sprint 6 Complete)
+
+### New in v0.6.0 (Sprint 6)
+| Feature | Description |
+|---------|-------------|
+| **Identity Domains** | Full support for OCI Primary and Secondary Identity Domains |
+| **Identity Domain Users** | CRUD operations for users scoped to identity domains |
+| **Identity Domain Groups** | Group management with membership operations |
+| **Identity Provider Integration** | SAML 2.0 and OIDC provider management with group mappings |
+| **Enhanced Policy Management** | Domain-aware policies, syntax validation, policy simulation |
+| **MFA & Security Settings** | MFA enrollment, security policy management per domain |
+| **Multi-Region Support** | Query and operate across all subscribed regions (us-ashburn-1, uk-london-1, us-phoenix-1, etc.) |
+| **Dependency Analysis** | Analyze cross-resource and cross-compartment dependencies before deletion |
+| **Cost Tools** | Cost reports, budget tracking, resource optimization recommendations |
+| **Monitoring Tools** | Alarm CRUD, metric queries, dashboard integration |
+| **Audit Tools** | Audit log queries, event tracking, compliance reporting |
+| **Enhanced Observability** | Prometheus metrics endpoint, structured JSON logging, request tracing |
 
 ### New in v0.5.0 (Sprint 5)
 | Feature | Description |
@@ -208,6 +225,62 @@ oci skill iam group users list --group-name "Admins"
 | `oci_get_node_pool_health` | Node-by-node health status | Read |
 | `oci_drain_node` | Cordon + evict pod (requires `--confirm`) | Write |
 | `oci_upgrade_cluster` | Upgrade K8s version (requires `--confirm`) | Write |
+
+### Identity Domains (28 tools) — NEW v0.6.0
+
+#### Identity Domain Discovery (5 tools)
+| Tool | Description | Write-Scope |
+|------|-------------|-------------|
+| `oci_list_identity_domains` | List all identity domains (primary + secondary) | Read |
+| `oci_get_identity_domain` | Get identity domain details by OCID | Read |
+| `oci_detect_primary_domain` | Detect and return primary identity domain | Read |
+| `oci_list_secondary_domains` | List all secondary identity domains | Read |
+| `oci_get_domain_type` | Get domain type (PRIMARY/SECONDARY) | Read |
+
+#### Identity Domain Users (5 tools)
+| Tool | Description | Write-Scope |
+|------|-------------|-------------|
+| `oci_list_users_by_domain` | List users scoped to identity domain | Read |
+| `oci_get_user` | Get user details with optional domain context | Read |
+| `oci_create_user` | Create user in specific domain (requires `--confirm`) | Write |
+| `oci_update_user` | Update user attributes (requires `--confirm`) | Write |
+| `oci_delete_user` | Delete user (requires `--confirm`) | Write |
+
+#### Identity Domain Groups (6 tools)
+| Tool | Description | Write-Scope |
+|------|-------------|-------------|
+| `oci_list_groups_by_domain` | List groups scoped to identity domain | Read |
+| `oci_get_group` | Get group details with optional domain context | Read |
+| `oci_create_group` | Create group in specific domain (requires `--confirm`) | Write |
+| `oci_add_user_to_group` | Add user to group (requires `--confirm`) | Write |
+| `oci_remove_user_from_group` | Remove user from group | Write |
+| `oci_list_group_members` | List all members of a group | Read |
+
+#### Identity Providers (4 tools)
+| Tool | Description | Write-Scope |
+|------|-------------|-------------|
+| `oci_list_identity_providers` | List all identity providers (SAML, OIDC) | Read |
+| `oci_get_identity_provider` | Get identity provider details | Read |
+| `oci_list_idp_mappings` | List IdP group mappings | Read |
+| `oci_create_idp_mapping` | Map IdP group to OCI group (requires `--confirm`) | Write |
+
+#### Enhanced IAM Policies (3 tools)
+| Tool | Description | Write-Scope |
+|------|-------------|-------------|
+| `oci_list_policies_by_domain` | List IAM policies scoped to identity domain | Read |
+| `oci_validate_policy_syntax` | Validate policy syntax before creation | Read |
+| `oci_policy_simulate` | Simulate policy effect without applying | Read |
+
+#### MFA & Security Settings (5 tools)
+| Tool | Description | Write-Scope |
+|------|-------------|-------------|
+| `oci_get_user_mfa_status` | Check MFA enrollment status for user | Read |
+| `oci_enable_user_mfa` | Enable MFA for user | Write |
+| `oci_disable_user_mfa` | Disable MFA (requires `--confirm`) | Write |
+| `oci_get_identity_domain_security_settings` | Get domain security policies | Read |
+| `oci_update_identity_domain_security_settings` | Update domain security settings (requires `--confirm`) | Write |
+
+---
 
 ### IAM (11 tools)
 | Tool | Description | Write-Scope |
